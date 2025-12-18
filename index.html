@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VIT-C Fitness Club - Student Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec6d",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                        "card-light": "#ffffff",
+                        "card-dark": "#162b20",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 font-display transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 lg:px-10">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z"></path>
+</svg>
+</div>
+<h2 class="text-xl font-black tracking-tight text-slate-900 dark:text-white">VIT-C Fitness</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors text-slate-900 dark:text-slate-100" href="#">Home</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-slate-600 dark:text-slate-400" href="#">Events</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-slate-600 dark:text-slate-400" href="#">Gallery</a>
+<a class="text-sm font-medium hover:text-primary transition-colors text-slate-600 dark:text-slate-400" href="admin.html">Admin</a>
+</nav>
+<div class="flex gap-3">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-card-dark text-slate-900 dark:text-white hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-card-dark text-slate-900 dark:text-white hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-transparent group-hover:ring-primary transition-all" data-alt="Portrait of a college student smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNnFzIsenIXB9GcXFDlM9n8wQ5Dp5EDoBfA_iBVClpWO7oW3v-V3l9FLoHBtSNO0qWa62qb7M2aMyJx0x_ZlM--XE-ajw_v8RJ93tJ2G_Zvw9-2Ss3yquRPoNUUb2gFx5Qv5vEjyYSw-aW8zRWEn99OCSV7y5wo0PPOftpdA-i5qu3aeO2B4RjY5SslDU3JNJtKEVcWWC11FQIM4Uv0le-IjJe7i8QZw86JGnNkz9tnz-5kHzN5LieCgBpV1EDwkgOKv8CDfeKPROS");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-primary rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+</div>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</header>
+<div class="layout-container flex h-full grow flex-col px-4 md:px-10 lg:px-40 py-6 md:py-10">
+<!-- Welcome & Stats Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<!-- Greeting -->
+<div class="lg:col-span-2 flex flex-col justify-center gap-2 p-2">
+<h1 class="text-4xl md:text-5xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+                    Ready to sweat, <span class="text-primary">Arjun</span>?
+                </h1>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-primary">event_upcoming</span>
+<p class="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">Next Event: <span class="text-slate-900 dark:text-white font-bold">Sunset Yoga</span> at Main Ground in 2 hours</p>
+</div>
+</div>
+<!-- Stats Widgets -->
+<div class="lg:col-span-1 grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-card-dark shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-orange-500">local_fire_department</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Streak</p>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-black">12 Days</p>
+<p class="text-primary text-sm font-bold">+2 today</p>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-white dark:bg-card-dark shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-blue-500">military_tech</span>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Points</p>
+</div>
+<p class="text-slate-900 dark:text-white text-2xl font-black">850</p>
+<p class="text-primary text-sm font-bold">+150 this week</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Events Carousel -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6 px-2">
+<h2 class="text-2xl font-bold tracking-tight">Upcoming Sessions</h2>
+<a class="text-sm font-bold text-primary hover:text-primary/80 flex items-center gap-1" href="#">
+                    View Calendar <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0 gap-4">
+<!-- Card 1 -->
+<div class="flex-none w-72 md:w-80 flex flex-col gap-3 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="relative w-full h-40 rounded-lg overflow-hidden group">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Group of students doing yoga at sunset on a grassy field" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCnmakziG7IK7pBLWCEt5Rd8-6HXiX4lnXujTAFLSCEpcSjdH4Q0bJ9uR62GJfn5PdA7JO1I9Gu146DPcX6t8CELYfotwpa74_FaEhvuQgJr8uK8IEySOtd4POm_9R3VCqjYD3NJBwzj6p3qayL8FkpxbmZFvDSOa-ARvegb406M2vWrkFh2cNUbQeJIKep_5qxE5hK3oTC90TgKn8EjZRTJ7-91WYYUCpGs2hDnfVMeL0J_a00flGul9JKoBaT4i34RIraVb5iOktR");'></div>
+<div class="absolute top-2 right-2 bg-black/50 backdrop-blur-md px-2 py-1 rounded text-white text-xs font-bold">
+                            Today 6PM
+                        </div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white truncate">Sunset Yoga</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Main Ground
+                        </p>
+<button class="mt-auto w-full py-2 rounded-lg bg-primary text-background-dark font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                            Join Event
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-none w-72 md:w-80 flex flex-col gap-3 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="relative w-full h-40 rounded-lg overflow-hidden group">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Students running on a track during a sunny morning" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBw-zzkSl6m7RU3TzLsKtkuMSwV3DvVjOxX8sihlzj82Q-MzuSur5rY6YRIm6kJP7bWzxd9dsrGaxFZTedQ2o6lrIZ7onYz553JPydM5xswKW5rqLh3reWBl4phzLq4VlmoLZ2QRvy79AEkkFBknxLI1ufuCGqxc6r8uxuhkI99_hsFT63fIb4aIrQMneKZUgSbmzJ5CPNnAv7yLqWNQ0ImhqmvOE77tEBL_E_B-VvZWcAjdHE6S-4ZvpuQOo9HGBc1Aox-m4PrFHhO");'></div>
+<div class="absolute top-2 right-2 bg-black/50 backdrop-blur-md px-2 py-1 rounded text-white text-xs font-bold">
+                            Tmrw 6AM
+                        </div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white truncate">Freshers' 5K Run</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Campus Track
+                        </p>
+<button class="mt-auto w-full py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
+                            Remind Me
+                        </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex-none w-72 md:w-80 flex flex-col gap-3 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="relative w-full h-40 rounded-lg overflow-hidden group">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Healthy food ingredients on a table for a workshop" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUbX7Bs3r1sdUOYAuoo36QM5TOaUcl4Oi1rYV0kXKWi0pn26TD6SofoXGxyl82H9UO6Dc2ELkFA-RJU7nT03EgQWLxAaNfEsVIo3WUFQMGMm9va2EXbT9tq9NmZNBtqOxqmNnujFnl2hJ4Y6twPJKt2h--JWNQWJXMteR15qXcyko_LYVTGWxEldDhlLSbryvUzjVTMczYAAZ-Pbry1qE_zvlofCh1pg2JD7TN8BKMv9T8ai525EMI49J4TH5GrgNz4CV69OHscbNf");'></div>
+<div class="absolute top-2 right-2 bg-black/50 backdrop-blur-md px-2 py-1 rounded text-white text-xs font-bold">
+                            Fri 5PM
+                        </div>
+</div>
+<div class="flex flex-col flex-1 px-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white truncate">Nutrition Workshop</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Hall A
+                        </p>
+<button class="mt-auto w-full py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2">
+                            Join Waitlist
+                        </button>
+</div>
+</div>
+<!-- See All Card -->
+<div class="flex-none w-40 flex flex-col justify-center items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800/50 p-6 border border-dashed border-slate-300 dark:border-slate-700 hover:bg-primary/10 hover:border-primary cursor-pointer transition-all group">
+<div class="size-10 rounded-full bg-white dark:bg-card-dark flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</div>
+<span class="text-sm font-bold text-slate-600 dark:text-slate-400">View All</span>
+</div>
+</div>
+</section>
+<!-- Main Layout: Squad & Memories -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Left Column: Squad (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Your Squad</h2>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="grid grid-cols-4 gap-4">
+<!-- Member 1 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-primary group-hover:scale-105 transition-transform" data-alt="Avatar of a young woman with short hair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0hEC2M4sVNXypUNAWgaaa9-2L5B1SsH82xI0Q9WfE3zZdZAK4aCVWdhNJXeYh7lTaQCg46EfY9gV6lSMSCko6WhbYNfR0hGh8bdQlzO39KEEX4cmrEN-BmxQzPQLmwMNcd4VXp0DBNMd675Ht3FJd9FVOtdbAJgxo3Suu-9h14xCjJj2Ot-KGR6lH2_hkmidHpXpGYx9GTImIHLx_N_TqlU9YiT0U97ERVph0KX72pG4-QQH9fItJNygf5SNWYmXfTToqeHGei2jF");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-white dark:border-card-dark rounded-full"></div>
+</div>
+<span class="text-xs font-medium truncate w-full text-center">Priya</span>
+</div>
+<!-- Member 2 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-slate-200 dark:ring-slate-700 group-hover:ring-primary transition-all group-hover:scale-105" data-alt="Avatar of a young man with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzQsZABNb4XG7zVKGchDgP69RxNGk3NVUAu8E5xBi5ToBGvuCCYrUlUUB3a1hU8TIAZ7rF9tR4oZY_QL3PR1OvmwSdpdIHXTHADg7ec8MY9xu3bOWpUE97lcHU5TOSeZNXEiUFQ8EWO_gNw4sula9yTWf8uuNzyuZFp98u9iAgJyLT80O-LzSqATBAwReDwO_sUfziDkv3LTPcIIXRbKcUlrSmanDDVpwTEksP74K4_vhC-59I6-Z6ihmbBZ405raSrh4VDiZ5OmIl");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-slate-400 border-2 border-white dark:border-card-dark rounded-full"></div>
+</div>
+<span class="text-xs font-medium truncate w-full text-center">Rohan</span>
+</div>
+<!-- Member 3 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-primary group-hover:scale-105 transition-transform" data-alt="Avatar of a student in sports gear" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDa9Fc_FYus8pLC2Y6A13Q0Qg68nrwZn4jcb8GO8U4a7Gydx1eK-2dZ4sE3Viac7M4S36-7Um9oq54QkwJ0MSQcvjhzGwgYhT_HsjvEMAD6MqgFMxnwmcVXsTWAIMG9pz5yv9kHr1ZjDJAhhs1h9G6JEgdafgoNeMrsjvTn5_IqI-H9aMzBc671f5iGZkLPMN4X2msb1zBzNsobJFhZQ1R9tvTaApcJA7moLweZNZ4ee1QqKk0znFJG0Lssp4CvJUO0lr5mvxSa6bVb");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-white dark:border-card-dark rounded-full"></div>
+</div>
+<span class="text-xs font-medium truncate w-full text-center">Dev</span>
+</div>
+<!-- Member 4 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-slate-200 dark:ring-slate-700 group-hover:ring-primary transition-all group-hover:scale-105" data-alt="Avatar of a smiling girl with headphones" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDb8i-JwliJSf9iaspi0TinzTEA0LdPbVKuxtbSl4My1EhA6dGgEhVL8E_tzE6g-HPjn7bxWO2kH6h7PqaF8zAPyQBclbibntaquv03tAMdB9kj0QltQmkJX82WVIMtO6ZiiP6zkK0MKbPn0jki8vreVVdn4mGpY1pomMzIvwxsv5NSGaUORzOQSzqHXJq0wf8b7FbFyieXyy9BBMxhXJcfH9x6W_Yg0S6BIVCoeN2V1hL9CvvTE9UN1TFt6dSg-KGNg1ngD991qfj9");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-white dark:border-card-dark rounded-full"></div>
+</div>
+<span class="text-xs font-medium truncate w-full text-center">Ananya</span>
+</div>
+<!-- Member 5 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-offset-2 ring-offset-white dark:ring-offset-card-dark ring-slate-200 dark:ring-slate-700 group-hover:ring-primary transition-all group-hover:scale-105" data-alt="Avatar of a student with a headband" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzP8KJuHKN5GM3zKcuNX71Qe_eZG-f6bM3TOWZQZbhe46iNR11Tae-eLU4oI0zfPCUUl1Ir9olN2AyBc6w3VzSvUVXqKwtKX-79Wwb9oMeHY5suHz4IVMNvZiJBCw9hZMSYdemEL-9NVLRK6AHr_mhzj6opRQCLSymbWNGrkDAVElzPXkc4Nzdlj8CySPKV8Fd1wH-tKCPpzsGqEEaXynEjRJoFggsWoY7YMEEDWW_B-Zn-nPHKXcXDLZGetPzH0hv3u-V3-WEOwLZ");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-slate-400 border-2 border-white dark:border-card-dark rounded-full"></div>
+</div>
+<span class="text-xs font-medium truncate w-full text-center">Sara</span>
+</div>
+<!-- Add Button -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<button class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Invite</span>
+</div>
+</div>
+</div>
+<!-- Quick Challenge Card -->
+<div class="bg-primary rounded-2xl p-6 shadow-lg text-background-dark relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 opacity-20 transform rotate-12 group-hover:rotate-0 transition-transform duration-500">
+<span class="material-symbols-outlined text-9xl">emoji_events</span>
+</div>
+<h3 class="font-black text-xl mb-1 relative z-10">Weekly Challenge</h3>
+<p class="text-sm font-medium mb-4 opacity-90 relative z-10">Complete 3 Yoga sessions this week.</p>
+<div class="w-full bg-black/10 rounded-full h-2 mb-2 relative z-10">
+<div class="bg-background-dark h-2 rounded-full w-1/3"></div>
+</div>
+<p class="text-xs font-bold text-right mb-4 relative z-10">1/3 Completed</p>
+</div>
+</div>
+<!-- Right Column: Memories / Gallery (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Club Memories</h2>
+<div class="flex gap-2">
+<button class="text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-primary bg-white dark:bg-card-dark px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 transition-colors">Popular</button>
+<button class="text-sm font-bold text-background-dark bg-primary px-3 py-1 rounded-full shadow-sm">Recent</button>
+</div>
+</div>
+<!-- Masonry Grid Layout -->
+<div class="columns-1 md:columns-2 gap-4 space-y-4">
+<!-- Item 1 -->
+<div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-auto transform group-hover:scale-105 transition-transform duration-500" data-alt="Students high-fiving after a workout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxTLALoRtzdPCp1SW_VEf89HUmcb7nQCL-OwZJf2sRMQqDfLZYVAN0LAosD35BsaOnt9gWNUgrrClEY5gDUnU49-Tx1ooLMw1PImG557w6TxSSmUzi1-4OjRs63b0KAfkWdYYXJFIBYNsBD_buQeEQJnSsKRtpqLCmBbhD96A5XxwTBqYn8o-Mi77L-Y1vZ8ycT9peBic1YkDRlvogHrwv7KoI09jxvGN8IyQMD4ceAbP3eSWxl5xXgVVe_2fh11WWelVTOKbe9-L4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+<p class="text-white font-bold">Post-Marathon Vibes</p>
+<p class="text-primary text-xs font-medium">@VIT_Runners</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-auto transform group-hover:scale-105 transition-transform duration-500" data-alt="Close up of tying running shoes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_ZsFpveg90Lq8tmfgfnnALnAeJ-VXuDM0qF7IUHjS_xVRabeOb956hy9_E2d81qUaGQudaRW3jB2oovns-OTUrU1YgFsl-zH2MIZb1EpHHnRx-xPMx2K7sUJRSVukULLHUcm4cX-ZbKpgh6IvY45FeB5qccWzj5XTbuL3Y9esR9CZPjo648aPITgk8LoPB34CxXp6OsVaSXfo0huD58u06FVoxOLOYEmSUayJhtUusKatC--7pnIgZEMTgegD-hUAZ6v1EYZ9IMUF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+<p class="text-white font-bold">Gear Check</p>
+<div class="flex items-center gap-1 text-xs text-slate-300"><span class="material-symbols-outlined text-[14px]">favorite</span> 24</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm bg-white dark:bg-card-dark p-4 flex flex-col gap-2 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLfvFrbeACz0vX23ODqAOsW27qNgAasmVLCIezEcG0g3N203JTB9l2h5G2WSbwIztlduJywuTr3botSj5nQfUplnHgQL-VkX623tyvv-vXKGlMasiwZTwMxNVhJYWGYL9MG6hd1TrbCRXzZAYy3diCwaYi7hOCP37NAmjRMcEjvNp5R9gJlwE9t13t2N1PX0asASLpDWrQJL3ktflz0a0ef0ReuQwijVTi20255vLzMtPZwaRg5Z9Ozv88OXO28tUzcJRpQM-FB1FM");'></div>
+<div>
+<p class="text-sm font-bold leading-tight">Arjun K.</p>
+<p class="text-xs text-slate-500">2 hours ago</p>
+</div>
+</div>
+<p class="text-sm text-slate-700 dark:text-slate-300">Just hit a new PR on the 5k! Thanks to the pacing team today. 🚀</p>
+</div>
+<!-- Item 4 -->
+<div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-auto transform group-hover:scale-105 transition-transform duration-500" data-alt="Group selfie of fitness club members" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU0RyiPt8UgUpJ-qchXKCZADErmssBlMucUH2c7vqAPcraP6dVy6lhu0-Qkh_SDZVktdWk517aKWkFnt5ZSs8fcYigLh963XC1VpH6TLZ_PyC0b6h31-GjkjJZgH_tNq4XMM4i0kS2piOyk0GXQ3OkwYCUA96owJMqyqgMbLZSYwQSNoRi-M-JDJ6V8iRO9AsB-AtCqJuWLDR4WW2c9MlPnA2PIzsD48d4OpLG7tjDh7h71MiFg2AHzPzv6W7qY7wUaDLbIRaQKaQp"/>
+<div class="absolute top-2 right-2 bg-white/20 backdrop-blur-md p-1.5 rounded-full text-white">
+<span class="material-symbols-outlined text-sm">collections</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-auto transform group-hover:scale-105 transition-transform duration-500" data-alt="Athletic track during sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs7_4SPbdLwXImsLDJgKL0aRsgTmYKd8ukeg2DuUX5Zcw3CLrLciHkEOhCNDBT9GSNaRcAEUSxO7nI1iF47NvwBHY8bh6rl5FEjvSYnRyRiebx8wvgX9P73e2e_s1F8HP3prkJ-ezZh46CdYLKuyDvTAd3HM8qHc8MAdhAJWsHWXkbU6JcNid3AWQv_CJ0V_CY0K__QJOggTawH_jfldeUARFldRLQk02DpheHTSWTAOJEeNTKC6vLmhgyo8VxA4bT5FeBQxfx8Ee1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+<p class="text-white font-bold">Evening Practice</p>
+</div>
+</div>
+</div>
+<button class="self-center mt-4 px-6 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Load More Memories
+                </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
